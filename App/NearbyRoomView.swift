@@ -29,7 +29,7 @@ struct NearbyRoomView: View {
                 }
                 Section {
                     Text("Everyone shares one live transcript. A phone or Mac provides translation using its OpenAI key. Keep that device open. QR invitations work over the internet; room codes work on the same Wi-Fi.")
-                    Text("Microphones start muted. Each active microphone adds to API usage. If several phones hear the same person, mute the extra microphones to avoid duplicate captions.")
+                    Text("Microphones start muted. Give each person a named device. Taking the microphone pauses the previous device; everyone can still read. Speak one at a time because a microphone cannot reliably identify voices across the room.")
                 }
                 .font(.footnote)
             }

@@ -49,6 +49,7 @@ public final class NearbyRoom {
     @ObservationIgnored private var historyIDs: Set<String> = []
     @ObservationIgnored private var historyBytes = 0
     @ObservationIgnored private var forwardedAudio: [UUID: ForwardedAudio] = [:]
+    @ObservationIgnored private var microphoneOwnerID: UUID?
     @ObservationIgnored private let queue = DispatchQueue(label: "uk.co.familytranslator.nearby.discovery")
 
     private final class Peer {
@@ -256,6 +257,7 @@ public final class NearbyRoom {
         translationProvider = nil
         for pending in forwardedAudio.values { pending.timeout.cancel() }
         forwardedAudio.removeAll()
+        microphoneOwnerID = nil
         onTranslationProviderChanged?(false)
         notice = message
         if wasActive { onLeft?() }
@@ -275,6 +277,9 @@ public final class NearbyRoom {
             return
         }
         guard role == .hosting, let index = participants.firstIndex(where: { $0.id == participantID }) else { return }
+        // A translation device may finish connecting an older microphone after
+        // another person has taken the floor. Never revive that old stream.
+        guard state == .off || microphoneOwnerID == participantID else { return }
         if state == .off {
             for (id, pending) in forwardedAudio where pending.participantID == participantID {
                 pending.timeout.cancel(); forwardedAudio.removeValue(forKey: id)
@@ -283,6 +288,7 @@ public final class NearbyRoom {
         }
         participants[index].microphone = state
         participants[index].streamID = streamID
+        if state == .off && microphoneOwnerID == participantID { microphoneOwnerID = nil }
         broadcast(.participants(participants))
         let peer = peers.values.first { $0.identity?.id == participantID }
         if state == .live, let streamID {
@@ -363,6 +369,21 @@ public final class NearbyRoom {
     }
 
     private func microphoneRequested(_ identity: RoomIdentity, enabled: Bool) {
+        if enabled {
+            guard participants.contains(where: { $0.id == identity.id }) else { return }
+            if microphoneOwnerID != identity.id {
+                let previous = participants.filter { $0.id != identity.id && $0.microphone != .off }
+                microphoneOwnerID = identity.id
+                for person in previous {
+                    setMicrophone(person.id, state: .off, message: "\(identity.name) is speaking now. Tap Start microphone when it's your turn.")
+                    if room?.translationProviderRequired == true {
+                        if let provider = providerPeer { send(.translationMicrophone(person.identity, false), to: provider) }
+                    } else { onMicrophoneRequest?(person.identity, false) }
+                }
+            }
+        } else if microphoneOwnerID == identity.id {
+            microphoneOwnerID = nil
+        }
         if room?.translationProviderRequired == true {
             guard let provider = providerPeer else {
                 setMicrophone(identity.id, state: .off, message: enabled ? "Open Family Translator on a phone or Mac and tap Start translating. That device needs a saved OpenAI key." : nil)
@@ -379,6 +400,7 @@ public final class NearbyRoom {
     }
 
     private func selectProvider(_ provider: RoomIdentity?) {
+        microphoneOwnerID = nil
         translationProvider = provider
         for participant in participants where participant.microphone != .off {
             setMicrophone(participant.id, state: .off, message: "Translation provider changed. Tap Start microphone to resume.")
@@ -459,8 +481,10 @@ public final class NearbyRoom {
             setMicrophone(participantID, state: state, streamID: streamID, message: message)
         case .translationCaption(let fragment):
             guard translationProvider?.id == identity.id,
-                  let origin = fragment.origin,
-                  participants.contains(where: { $0.id == origin.participantID && $0.streamID == origin.streamID && $0.microphone == .live }) else { removePeer(peer.connection.id); return }
+                  let origin = fragment.origin else { removePeer(peer.connection.id); return }
+            // The former transcriber may deliver a final delta after the floor
+            // changes. Discard it without disconnecting the translation device.
+            guard participants.contains(where: { $0.id == origin.participantID && $0.streamID == origin.streamID && $0.microphone == .live }) else { return }
             publish(fragment)
         case .translationAudioAcknowledged(let id):
             guard translationProvider?.id == identity.id else { removePeer(peer.connection.id); return }
@@ -469,8 +493,13 @@ public final class NearbyRoom {
                 if let source = peers[pending.peerID] { source.receivingAudio = false; send(.audioAcknowledged(id), to: source) }
             }
         case .audio(let id, let streamID, let samples):
-            guard !peer.receivingAudio,
-                  participants.contains(where: { $0.id == identity.id && $0.streamID == streamID && $0.microphone == .live }) else { removePeer(peer.connection.id); return }
+            guard !peer.receivingAudio else { removePeer(peer.connection.id); return }
+            // A packet already in transit when another device takes the floor
+            // must not eject this guest from the room.
+            guard participants.contains(where: { $0.id == identity.id && $0.streamID == streamID && $0.microphone == .live }) else {
+                send(.audioAcknowledged(id), to: peer)
+                return
+            }
             peer.receivingAudio = true
             if room.translationProviderRequired == true {
                 forwardAudio(id: id, streamID: streamID, samples: samples, from: peer, identity: identity)
@@ -567,6 +596,7 @@ public final class NearbyRoom {
                 pending.timeout.cancel(); forwardedAudio.removeValue(forKey: id)
             }
             participants.removeAll { $0.id == member.id }
+            if microphoneOwnerID == member.id { microphoneOwnerID = nil }
             if translationProvider?.id == member.id { selectProvider(nil) }
             onMemberLeft?(member.id)
             broadcast(.participants(participants))
