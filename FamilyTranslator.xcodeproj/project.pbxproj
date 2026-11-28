@@ -1,0 +1,678 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		014A602FC6713D756166551F /* QRScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7419881ACD9F3343AA1479A /* QRScannerView.swift */; };
+		039BD8F7FDCB2BA42E2179DC /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71956A40DB2EA90F43490051 /* SettingsView.swift */; };
+		08084E4948FEEE4542C69FFD /* RoomQRCodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CAC002F746D86F80663F50 /* RoomQRCodeView.swift */; };
+		0B343E78A448AE449D984F9B /* RoomQRCodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CAC002F746D86F80663F50 /* RoomQRCodeView.swift */; };
+		1077F66FF6DB9E67B4B4D7AB /* APIKeyStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEFB455CC489F40B6CB091BF /* APIKeyStore.swift */; };
+		11C3AC97A1A41B7BAAC8D5DE /* SessionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DB45810E054E6B53A9D183A /* SessionController.swift */; };
+		284C56331BCC084ECB7F6DC4 /* TranslatorCore in Frameworks */ = {isa = PBXBuildFile; productRef = 3E8712B9975DB75AA1EA11FE /* TranslatorCore */; };
+		3A06A492CCF9251C3A4EAA44 /* AwakeKeeper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 698A1B99CEE900F4A1454A39 /* AwakeKeeper.swift */; };
+		452F2B8A85ADAA7AEAB2EFEA /* AudioCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4275E84D16B066EA984BDDE3 /* AudioCapture.swift */; };
+		4F01422169DA8052CC30EB6A /* NearbyRoomView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FEFC0CB31B78B17AB0C1246 /* NearbyRoomView.swift */; };
+		55388A91F4108AF71264A02F /* FamilyTranslatorTVApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BEF34AEDA3CFA77ECD0C171 /* FamilyTranslatorTVApp.swift */; };
+		79AC89AD31453F527B77635E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 812683ED7FB0B0C2DFEA983D /* Assets.xcassets */; };
+		79E7D4F8D806F1126EC2B793 /* FamilyTranslatorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AE642421A9E16DD3E32AF94 /* FamilyTranslatorApp.swift */; };
+		865B72245E6830D090D07267 /* TranslatorCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8B547A5FFEEDF01137B799BA /* TranslatorCore */; };
+		88171A60A435BE81AC38EBCA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 812683ED7FB0B0C2DFEA983D /* Assets.xcassets */; };
+		8A45D5790C03A167DC91FD22 /* SessionController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DB45810E054E6B53A9D183A /* SessionController.swift */; };
+		8B8FD3DBBB7A39D504E8B03C /* NearbyRoomView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FEFC0CB31B78B17AB0C1246 /* NearbyRoomView.swift */; };
+		8E2FC86847236A2A208B8D49 /* AudioCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4275E84D16B066EA984BDDE3 /* AudioCapture.swift */; };
+		93B3F39B2CBC3F99B47AC36E /* TranslatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 918EC6303F632E6AB41ED13B /* TranslatorView.swift */; };
+		93D55A2B2BD7051B85FB7B58 /* APIKeyStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEFB455CC489F40B6CB091BF /* APIKeyStore.swift */; };
+		96D655A507261990B0154485 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 1C609A84FCDA5DB592AF5389 /* PrivacyInfo.xcprivacy */; };
+		A22EE8E1323D1BEF2F0F2656 /* FamilyTranslatorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AE642421A9E16DD3E32AF94 /* FamilyTranslatorApp.swift */; };
+		A4EA9D387B797CF712288E1A /* TranslatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 918EC6303F632E6AB41ED13B /* TranslatorView.swift */; };
+		AEED152BFB29897BFD05A8BD /* RoomQRCodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44CAC002F746D86F80663F50 /* RoomQRCodeView.swift */; };
+		B0F81DB7B6DD9F868E920B4F /* TVAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4CEC60866B9E1D0CF1F44782 /* TVAssets.xcassets */; };
+		BE066C96A3C8804C5ADF70ED /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71956A40DB2EA90F43490051 /* SettingsView.swift */; };
+		CDEE40ED14B76335985B213A /* NearbyController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5B1891497430F35EA0034E /* NearbyController.swift */; };
+		D19F14979D51C6629F4D1BB2 /* QRScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7419881ACD9F3343AA1479A /* QRScannerView.swift */; };
+		D3EB6BD20C24565B1670536C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 1C609A84FCDA5DB592AF5389 /* PrivacyInfo.xcprivacy */; };
+		DCBB0F8F168815D4BCEF8A46 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 812683ED7FB0B0C2DFEA983D /* Assets.xcassets */; };
+		EC2CBB761E83C8750024557F /* NearbyController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC5B1891497430F35EA0034E /* NearbyController.swift */; };
+		FB14E437BFFC23E12A58F445 /* TranslatorCore in Frameworks */ = {isa = PBXBuildFile; productRef = E40A2D1FACE665E79FFB617F /* TranslatorCore */; };
+		FB3545FDDF413029531FA266 /* AwakeKeeper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 698A1B99CEE900F4A1454A39 /* AwakeKeeper.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		1C609A84FCDA5DB592AF5389 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		2F7AED4EFACCB296963F315C /* translator-hu */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "translator-hu"; path = .; sourceTree = SOURCE_ROOT; };
+		4275E84D16B066EA984BDDE3 /* AudioCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioCapture.swift; sourceTree = "<group>"; };
+		44CAC002F746D86F80663F50 /* RoomQRCodeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomQRCodeView.swift; sourceTree = "<group>"; };
+		4CEC60866B9E1D0CF1F44782 /* TVAssets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = TVAssets.xcassets; sourceTree = "<group>"; };
+		5AE642421A9E16DD3E32AF94 /* FamilyTranslatorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyTranslatorApp.swift; sourceTree = "<group>"; };
+		698A1B99CEE900F4A1454A39 /* AwakeKeeper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AwakeKeeper.swift; sourceTree = "<group>"; };
+		71956A40DB2EA90F43490051 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		7FEFC0CB31B78B17AB0C1246 /* NearbyRoomView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearbyRoomView.swift; sourceTree = "<group>"; };
+		812683ED7FB0B0C2DFEA983D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		8BEF34AEDA3CFA77ECD0C171 /* FamilyTranslatorTVApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyTranslatorTVApp.swift; sourceTree = "<group>"; };
+		918EC6303F632E6AB41ED13B /* TranslatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranslatorView.swift; sourceTree = "<group>"; };
+		9DB45810E054E6B53A9D183A /* SessionController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionController.swift; sourceTree = "<group>"; };
+		ADF0C5A6BD733049D501E7E9 /* FamilyTranslator-tvOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "FamilyTranslator-tvOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		BC5B1891497430F35EA0034E /* NearbyController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearbyController.swift; sourceTree = "<group>"; };
+		BF4261469002E4B3AB21C7DF /* FamilyTranslator-macOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "FamilyTranslator-macOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		C7419881ACD9F3343AA1479A /* QRScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRScannerView.swift; sourceTree = "<group>"; };
+		D6BCDEA250D012BC67999964 /* FamilyTranslator-iOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "FamilyTranslator-iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		FEFB455CC489F40B6CB091BF /* APIKeyStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIKeyStore.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		590C88A055F01C8354947674 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				865B72245E6830D090D07267 /* TranslatorCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F24E8008609DAF91BA2743F6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				284C56331BCC084ECB7F6DC4 /* TranslatorCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F5FBC2BA5B13438ED0955324 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FB14E437BFFC23E12A58F445 /* TranslatorCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		38A6C818FBE4F4FC2F487DE8 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				2F7AED4EFACCB296963F315C /* translator-hu */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		4B9531049FFD48F72C151611 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				FEFB455CC489F40B6CB091BF /* APIKeyStore.swift */,
+				812683ED7FB0B0C2DFEA983D /* Assets.xcassets */,
+				4275E84D16B066EA984BDDE3 /* AudioCapture.swift */,
+				698A1B99CEE900F4A1454A39 /* AwakeKeeper.swift */,
+				5AE642421A9E16DD3E32AF94 /* FamilyTranslatorApp.swift */,
+				BC5B1891497430F35EA0034E /* NearbyController.swift */,
+				7FEFC0CB31B78B17AB0C1246 /* NearbyRoomView.swift */,
+				1C609A84FCDA5DB592AF5389 /* PrivacyInfo.xcprivacy */,
+				C7419881ACD9F3343AA1479A /* QRScannerView.swift */,
+				44CAC002F746D86F80663F50 /* RoomQRCodeView.swift */,
+				9DB45810E054E6B53A9D183A /* SessionController.swift */,
+				71956A40DB2EA90F43490051 /* SettingsView.swift */,
+				918EC6303F632E6AB41ED13B /* TranslatorView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		562967D450F8FE11DC7CC293 /* AppTV */ = {
+			isa = PBXGroup;
+			children = (
+				8BEF34AEDA3CFA77ECD0C171 /* FamilyTranslatorTVApp.swift */,
+				4CEC60866B9E1D0CF1F44782 /* TVAssets.xcassets */,
+			);
+			path = AppTV;
+			sourceTree = "<group>";
+		};
+		5EC4F6A0B3B24A9227FA784C = {
+			isa = PBXGroup;
+			children = (
+				4B9531049FFD48F72C151611 /* App */,
+				562967D450F8FE11DC7CC293 /* AppTV */,
+				38A6C818FBE4F4FC2F487DE8 /* Packages */,
+				95C1DEE43DB32BD027F399F9 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		95C1DEE43DB32BD027F399F9 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D6BCDEA250D012BC67999964 /* FamilyTranslator-iOS.app */,
+				BF4261469002E4B3AB21C7DF /* FamilyTranslator-macOS.app */,
+				ADF0C5A6BD733049D501E7E9 /* FamilyTranslator-tvOS.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2EE1CBAC6023CF5162AA3DCE /* FamilyTranslator-tvOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5F319494000F3A004191D6BB /* Build configuration list for PBXNativeTarget "FamilyTranslator-tvOS" */;
+			buildPhases = (
+				B5F0F9D47622D03C04A32717 /* Sources */,
+				883DF96A40847DC4EC57C7C9 /* Resources */,
+				590C88A055F01C8354947674 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "FamilyTranslator-tvOS";
+			packageProductDependencies = (
+				8B547A5FFEEDF01137B799BA /* TranslatorCore */,
+			);
+			productName = "FamilyTranslator-tvOS";
+			productReference = ADF0C5A6BD733049D501E7E9 /* FamilyTranslator-tvOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		600AD985D9CC868BBC6C4167 /* FamilyTranslator-iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 743A95851C17AC39162ECC9D /* Build configuration list for PBXNativeTarget "FamilyTranslator-iOS" */;
+			buildPhases = (
+				ED86A50EB1DFDD4C691E0D91 /* Sources */,
+				EAFFDC77CD03C3774A1D6032 /* Resources */,
+				F24E8008609DAF91BA2743F6 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "FamilyTranslator-iOS";
+			packageProductDependencies = (
+				3E8712B9975DB75AA1EA11FE /* TranslatorCore */,
+			);
+			productName = "FamilyTranslator-iOS";
+			productReference = D6BCDEA250D012BC67999964 /* FamilyTranslator-iOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		7887F196EA2CF17F6820E59C /* FamilyTranslator-macOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 02EB37EAFD173017C247F925 /* Build configuration list for PBXNativeTarget "FamilyTranslator-macOS" */;
+			buildPhases = (
+				A18C4C95F23B887ABB6CD659 /* Sources */,
+				4745D1F2524B9FBE64E7FFAB /* Resources */,
+				F5FBC2BA5B13438ED0955324 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "FamilyTranslator-macOS";
+			packageProductDependencies = (
+				E40A2D1FACE665E79FFB617F /* TranslatorCore */,
+			);
+			productName = "FamilyTranslator-macOS";
+			productReference = BF4261469002E4B3AB21C7DF /* FamilyTranslator-macOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		DE4006A33C6F8F07CA515E22 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					2EE1CBAC6023CF5162AA3DCE = {
+						DevelopmentTeam = SUR6QUSSV6;
+						ProvisioningStyle = Automatic;
+					};
+					600AD985D9CC868BBC6C4167 = {
+						DevelopmentTeam = SUR6QUSSV6;
+						ProvisioningStyle = Automatic;
+					};
+					7887F196EA2CF17F6820E59C = {
+						DevelopmentTeam = SUR6QUSSV6;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 0EFCEA623A449F6CC3F87735 /* Build configuration list for PBXProject "FamilyTranslator" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 5EC4F6A0B3B24A9227FA784C;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				AFFE6BCDF0D46B9DA8745147 /* XCLocalSwiftPackageReference "." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 95C1DEE43DB32BD027F399F9 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				600AD985D9CC868BBC6C4167 /* FamilyTranslator-iOS */,
+				7887F196EA2CF17F6820E59C /* FamilyTranslator-macOS */,
+				2EE1CBAC6023CF5162AA3DCE /* FamilyTranslator-tvOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4745D1F2524B9FBE64E7FFAB /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				88171A60A435BE81AC38EBCA /* Assets.xcassets in Resources */,
+				D3EB6BD20C24565B1670536C /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		883DF96A40847DC4EC57C7C9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DCBB0F8F168815D4BCEF8A46 /* Assets.xcassets in Resources */,
+				B0F81DB7B6DD9F868E920B4F /* TVAssets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EAFFDC77CD03C3774A1D6032 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				79AC89AD31453F527B77635E /* Assets.xcassets in Resources */,
+				96D655A507261990B0154485 /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A18C4C95F23B887ABB6CD659 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				93D55A2B2BD7051B85FB7B58 /* APIKeyStore.swift in Sources */,
+				8E2FC86847236A2A208B8D49 /* AudioCapture.swift in Sources */,
+				FB3545FDDF413029531FA266 /* AwakeKeeper.swift in Sources */,
+				A22EE8E1323D1BEF2F0F2656 /* FamilyTranslatorApp.swift in Sources */,
+				EC2CBB761E83C8750024557F /* NearbyController.swift in Sources */,
+				8B8FD3DBBB7A39D504E8B03C /* NearbyRoomView.swift in Sources */,
+				014A602FC6713D756166551F /* QRScannerView.swift in Sources */,
+				0B343E78A448AE449D984F9B /* RoomQRCodeView.swift in Sources */,
+				11C3AC97A1A41B7BAAC8D5DE /* SessionController.swift in Sources */,
+				039BD8F7FDCB2BA42E2179DC /* SettingsView.swift in Sources */,
+				93B3F39B2CBC3F99B47AC36E /* TranslatorView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B5F0F9D47622D03C04A32717 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				55388A91F4108AF71264A02F /* FamilyTranslatorTVApp.swift in Sources */,
+				AEED152BFB29897BFD05A8BD /* RoomQRCodeView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ED86A50EB1DFDD4C691E0D91 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1077F66FF6DB9E67B4B4D7AB /* APIKeyStore.swift in Sources */,
+				452F2B8A85ADAA7AEAB2EFEA /* AudioCapture.swift in Sources */,
+				3A06A492CCF9251C3A4EAA44 /* AwakeKeeper.swift in Sources */,
+				79E7D4F8D806F1126EC2B793 /* FamilyTranslatorApp.swift in Sources */,
+				CDEE40ED14B76335985B213A /* NearbyController.swift in Sources */,
+				4F01422169DA8052CC30EB6A /* NearbyRoomView.swift in Sources */,
+				D19F14979D51C6629F4D1BB2 /* QRScannerView.swift in Sources */,
+				08084E4948FEEE4542C69FFD /* RoomQRCodeView.swift in Sources */,
+				8A45D5790C03A167DC91FD22 /* SessionController.swift in Sources */,
+				BE066C96A3C8804C5ADF70ED /* SettingsView.swift in Sources */,
+				A4EA9D387B797CF712288E1A /* TranslatorView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0AF4C8E122A18D6FA754D2CD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Configuration/macOS.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Family Translator uses the camera only to scan a room invitation QR code. Camera images stay on this device.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Family Translator listens to your conversation to show live Hungarian and English translations. Audio is sent to OpenAI only while you are listening.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = uk.co.familytranslator.mac;
+				PRODUCT_NAME = "Family Translator";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		153526B84806505165D00002 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = TVBrand;
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Family Translator finds a nearby conversation and displays its shared transcript on your Apple TV.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = uk.co.familytranslator.ios;
+				PRODUCT_NAME = "Family Translator";
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Debug;
+		};
+		1D80FE6AE4B5E3F9795368A3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Configuration/macOS.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Family Translator uses the camera only to scan a room invitation QR code. Camera images stay on this device.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Family Translator listens to your conversation to show live Hungarian and English translations. Audio is sent to OpenAI only while you are listening.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = uk.co.familytranslator.mac;
+				PRODUCT_NAME = "Family Translator";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		1DD8DD0A3063A5B33A2B255C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 8;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = SUR6QUSSV6;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Configuration/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Family Translator";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Family Translator connects to nearby devices to share a live conversation. Audio from joined microphones is sent through the host device to OpenAI, and everyone in the room sees the transcript.";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Release;
+		};
+		444CA5BB956E72BEF973485B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = TVBrand;
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Family Translator finds a nearby conversation and displays its shared transcript on your Apple TV.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIUserInterfaceStyle = Dark;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = uk.co.familytranslator.ios;
+				PRODUCT_NAME = "Family Translator";
+				SDKROOT = appletvos;
+				TARGETED_DEVICE_FAMILY = 3;
+			};
+			name = Release;
+		};
+		6462B4FF7FF60B634DB17BF6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 8;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = SUR6QUSSV6;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Configuration/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Family Translator";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Family Translator connects to nearby devices to share a live conversation. Audio from joined microphones is sent through the host device to OpenAI, and everyone in the room sees the transcript.";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TVOS_DEPLOYMENT_TARGET = 17.0;
+			};
+			name = Debug;
+		};
+		6E4483E9E0704D0062382275 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Configuration/iOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Family Translator uses the camera only to scan a room invitation QR code. Camera images stay on this device.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Family Translator listens to your conversation to show live Hungarian and English translations. Audio is sent to OpenAI only while you are listening.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = uk.co.familytranslator.ios;
+				PRODUCT_NAME = "Family Translator";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		EA22C16F36E389F59552731F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Configuration/iOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Family Translator uses the camera only to scan a room invitation QR code. Camera images stay on this device.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Family Translator listens to your conversation to show live Hungarian and English translations. Audio is sent to OpenAI only while you are listening.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = uk.co.familytranslator.ios;
+				PRODUCT_NAME = "Family Translator";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		02EB37EAFD173017C247F925 /* Build configuration list for PBXNativeTarget "FamilyTranslator-macOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1D80FE6AE4B5E3F9795368A3 /* Debug */,
+				0AF4C8E122A18D6FA754D2CD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		0EFCEA623A449F6CC3F87735 /* Build configuration list for PBXProject "FamilyTranslator" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6462B4FF7FF60B634DB17BF6 /* Debug */,
+				1DD8DD0A3063A5B33A2B255C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5F319494000F3A004191D6BB /* Build configuration list for PBXNativeTarget "FamilyTranslator-tvOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				153526B84806505165D00002 /* Debug */,
+				444CA5BB956E72BEF973485B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		743A95851C17AC39162ECC9D /* Build configuration list for PBXNativeTarget "FamilyTranslator-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6E4483E9E0704D0062382275 /* Debug */,
+				EA22C16F36E389F59552731F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		AFFE6BCDF0D46B9DA8745147 /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3E8712B9975DB75AA1EA11FE /* TranslatorCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TranslatorCore;
+		};
+		8B547A5FFEEDF01137B799BA /* TranslatorCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TranslatorCore;
+		};
+		E40A2D1FACE665E79FFB617F /* TranslatorCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TranslatorCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = DE4006A33C6F8F07CA515E22 /* Project object */;
+}

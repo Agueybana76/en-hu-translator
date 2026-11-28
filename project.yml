@@ -1,0 +1,106 @@
+name: FamilyTranslator
+options:
+  bundleIdPrefix: uk.co.familytranslator
+  deploymentTarget:
+    iOS: "17.0"
+    macOS: "14.0"
+    tvOS: "17.0"
+packages:
+  TranslatorCore:
+    path: .
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "8"
+    GENERATE_INFOPLIST_FILE: YES
+    INFOPLIST_FILE: Configuration/Info.plist
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    INFOPLIST_KEY_CFBundleDisplayName: Family Translator
+    INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+    INFOPLIST_KEY_NSLocalNetworkUsageDescription: Family Translator connects to nearby devices to share a live conversation. Audio from joined microphones is sent through the host device to OpenAI, and everyone in the room sees the transcript.
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: SUR6QUSSV6
+targets:
+  FamilyTranslator-iOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+    dependencies:
+      - package: TranslatorCore
+    settings:
+      base:
+        PRODUCT_NAME: Family Translator
+        PRODUCT_BUNDLE_IDENTIFIER: uk.co.familytranslator.ios
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: Family Translator listens to your conversation to show live Hungarian and English translations. Audio is sent to OpenAI only while you are listening.
+        INFOPLIST_KEY_NSCameraUsageDescription: Family Translator uses the camera only to scan a room invitation QR code. Camera images stay on this device.
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: NO
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+    entitlements:
+      path: Configuration/iOS.entitlements
+      properties:
+        com.apple.developer.associated-domains:
+          - applinks:family-translator.cooperative-code.workers.dev
+  FamilyTranslator-macOS:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+    dependencies:
+      - package: TranslatorCore
+    settings:
+      base:
+        PRODUCT_NAME: Family Translator
+        PRODUCT_BUNDLE_IDENTIFIER: uk.co.familytranslator.mac
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: Family Translator listens to your conversation to show live Hungarian and English translations. Audio is sent to OpenAI only while you are listening.
+        INFOPLIST_KEY_NSCameraUsageDescription: Family Translator uses the camera only to scan a room invitation QR code. Camera images stay on this device.
+        ENABLE_HARDENED_RUNTIME: YES
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+    entitlements:
+      path: Configuration/macOS.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.network.server: true
+        com.apple.security.device.audio-input: true
+        com.apple.security.device.camera: true
+        com.apple.developer.associated-domains:
+          - applinks:family-translator.cooperative-code.workers.dev
+  FamilyTranslator-tvOS:
+    type: application
+    platform: tvOS
+    sources:
+      - path: AppTV
+      - path: App/Assets.xcassets
+      - path: App/RoomQRCodeView.swift
+    dependencies:
+      - package: TranslatorCore
+    settings:
+      base:
+        PRODUCT_NAME: Family Translator
+        PRODUCT_BUNDLE_IDENTIFIER: uk.co.familytranslator.ios
+        ASSETCATALOG_COMPILER_APPICON_NAME: TVBrand
+        INFOPLIST_KEY_UIUserInterfaceStyle: Dark
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: Family Translator finds a nearby conversation and displays its shared transcript on your Apple TV.
+schemes:
+  FamilyTranslator-iOS:
+    build:
+      targets:
+        FamilyTranslator-iOS: all
+  FamilyTranslator-macOS:
+    build:
+      targets:
+        FamilyTranslator-macOS: all
+  FamilyTranslator-tvOS:
+    build:
+      targets:
+        FamilyTranslator-tvOS: all
