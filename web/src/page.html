@@ -17,10 +17,10 @@
     <header><span class="mark" aria-hidden="true">↔</span><div><h1>Family Translator</h1><p id="room-name">English ↔ Magyar</p></div><span id="connection" class="connection">Ready</span></header>
     <section id="join-panel" class="join-panel">
       <p class="eyebrow">A conversation everyone can follow</p>
-      <h2>Welcome to the conversation.</h2>
-      <p>Read the English and Hungarian translations together. You can listen along or use your microphone when you’re ready.</p>
+      <h2 id="join-title">Welcome to the conversation.</h2>
+      <p id="join-description">Read the English and Hungarian translations together. You can listen along or use your microphone when you’re ready.</p>
       <form id="join-form">
-        <label for="name">Your name <span>shown beside your microphone</span></label>
+        <label for="name" id="join-name-label">Your name <span>shown beside your microphone</span></label>
         <input id="name" maxlength="32" autocomplete="given-name" placeholder="Your name" required>
         <button id="join-button" type="submit">Join conversation <span aria-hidden="true">→</span></button>
       </form>

@@ -122,7 +122,7 @@ export default {
     };
     const asset = assets[url.pathname];
     if (asset) return new Response(request.method === "HEAD" ? null : asset[0], { headers: { ...headers, "Content-Type": asset[1] } });
-    if (url.pathname === "/" || /^\/r\/[0-9a-f-]{36}$/i.test(url.pathname)) {
+    if (url.pathname === "/" || /^\/(?:r|screen)\/[0-9a-f-]{36}$/i.test(url.pathname)) {
       return new Response(request.method === "HEAD" ? null : page, { headers: { ...headers, "Content-Type": "text/html; charset=utf-8" } });
     }
     return json({ error: "Not found." }, 404);

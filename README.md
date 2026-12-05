@@ -36,6 +36,12 @@ Only one microphone in a shared room can be active at a time. When another perso
 
 Open the shared QR invitation on Android or Windows in Chrome or Edge. The browser joins the same room as the Apple apps and TV, displays the named captions and can take the microphone. Use the browser's **Install app** option to add Family Translator to the home screen or desktop. If already installed, open it and paste the current invitation into the start screen. The invitation changes when the host starts a new web room, and the app needs a network connection. A phone or Mac running the native app still hosts translation with its OpenAI key; the Android/Windows app is a room participant, not the translation provider. Browser microphone access requires HTTPS and permission. This integration is a PWA, not a native Android package or Windows executable.
 
+### Show the conversation on any screen
+
+When a phone or Mac hosts a room, choose **Share big-screen link** and open that link on a laptop or TV browser. Select **Show conversation** to see large, named translations. This screen does not ask for microphone access; people speak through their own phones. A laptop's browser tab can also be mirrored to a compatible TV. The display uses one of the room's eight participant places, and the host phone or Mac must remain open. The separate `/screen/` link opens in the browser, while the regular QR invitation still opens the installed iOS app when available. Treat either link as private because it grants access to the live conversation.
+
+This is the first step toward a phone-only installation. Android can currently join and speak through the installable web app, but a native iPhone or Mac must still host translation. Letting Android start a room and provide translation requires moving room coordination and short-lived API credentials behind a cross-platform service; a website display link alone does not enable that.
+
 For macOS development, use Apple Development signing. Ad-hoc signing can make macOS local-network permission tracking unreliable. macOS may ask permission for the signed update to access data created by the earlier local build.
 
 ## Apple TV viewer

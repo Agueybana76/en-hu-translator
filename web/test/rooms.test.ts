@@ -54,6 +54,15 @@ it("serves the viewer without an API key and keeps invite fragments out of serve
   expect(invalid.status).toBe(400);
 });
 
+it("opens a separate big-screen page outside the native app invitation path", async () => {
+  const roomID = crypto.randomUUID();
+  const response = await SELF.fetch(`${origin}/screen/${roomID}`);
+  expect(response.status).toBe(200);
+  expect(response.headers.get("Cache-Control")).toBe("no-store");
+  expect(await response.text()).toContain("join-title");
+  expect((await (await SELF.fetch(`${origin}/.well-known/apple-app-site-association`)).text())).not.toContain('"/screen/*"');
+});
+
 it("serves installable Android and Windows assets without caching invitations", async () => {
   const manifestResponse = await SELF.fetch(`${origin}/manifest.webmanifest`);
   expect(manifestResponse.status).toBe(200);

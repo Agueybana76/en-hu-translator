@@ -2,7 +2,9 @@ import { AudioSendQueue } from "/audio-send-queue.js";
 import { invitationPath } from "/invite-link.js";
 
 const $ = id => document.getElementById(id);
-const invite = /^\/r\/([0-9a-f-]{36})$/i.exec(location.pathname);
+const screen = /^\/screen\/([0-9a-f-]{36})$/i.exec(location.pathname);
+const invite = screen || /^\/r\/([0-9a-f-]{36})$/i.exec(location.pathname);
+const isDisplay = !!screen;
 const token = location.hash.slice(1);
 const validInvite = !!invite && /^[A-Za-z0-9_-]{43}$/.test(token);
 let socket, identity, room, joined = false, following = true, microphone = false, micGeneration = 0;
@@ -12,13 +14,21 @@ const seen = new Set();
 const status = text => { $("connection").textContent = text; };
 const message = text => { $("message").textContent = text; $("message").hidden = !text; };
 $("join-form").hidden = !validInvite; $("no-invitation").hidden = validInvite;
+if (isDisplay) {
+  document.body.classList.add("display-mode");
+  $("name").value = "Shared screen";
+  $("join-button").textContent = "Show conversation";
+  $("join-title").textContent = "Show the conversation here.";
+  $("join-description").textContent = "Keep this screen open to follow the translated conversation. Use a phone to speak.";
+  $("join-name-label").textContent = "Display name";
+}
 $("invitation-form").addEventListener("submit", event => {
   event.preventDefault();
   const path = invitationPath($("invitation-link").value, location.origin);
   if (path) location.assign(path);
   else { $("invitation-error").textContent = "Paste a complete invitation from this Family Translator room."; $("invitation-error").hidden = false; }
 });
-try { $("name").value = sessionStorage.getItem("family-name") || ""; } catch { /* storage unavailable */ }
+if (!isDisplay) try { $("name").value = sessionStorage.getItem("family-name") || ""; } catch { /* storage unavailable */ }
 function send(packet) {
   if (socket?.readyState !== WebSocket.OPEN) return false;
   socket.send(JSON.stringify({ type: "packet", packet })); return true;
@@ -65,7 +75,7 @@ function receive(packet) {
     joined = true; $("join-panel").hidden = true; $("conversation").hidden = false; $("room-name").textContent = snapshot.room.name;
     $("mic-status").textContent = `${identity.name}'s microphone is off`;
     document.activeElement?.blur(); window.scrollTo(0, 0);
-    status("Connected"); message(""); updatePeople(snapshot.participants); $("microphone").disabled = false; setFollowing(true);
+    status("Connected"); message(""); updatePeople(snapshot.participants); $("microphone").disabled = isDisplay; setFollowing(true);
   } else if (packet.participants) updatePeople(packet.participants._0);
   else if (packet.translationProvider) {
     const provider = packet.translationProvider._0;
@@ -83,7 +93,7 @@ function receive(packet) {
 $("join-form").addEventListener("submit", event => {
   event.preventDefault(); if (!validInvite) return;
   const name = $("name").value.trim().replace(/[\x00-\x1f\x7f]/g, "").slice(0, 32); if (!name) return;
-  try { sessionStorage.setItem("family-name", name); } catch { /* storage unavailable */ }
+  if (!isDisplay) try { sessionStorage.setItem("family-name", name); } catch { /* storage unavailable */ }
   socket?.close(); joined = false; $("join-button").disabled = true; status("Joining…"); message("");
   socket = new WebSocket(`${location.protocol === "https:" ? "wss:" : "ws:"}//${location.host}/api/rooms/${invite[1]}/socket`, ["family-translator-v1", `invite.${token}`]);
   const current = socket;
@@ -105,7 +115,7 @@ $("join-form").addEventListener("submit", event => {
   current.addEventListener("error", () => { message("Could not connect. Keep the host app open and check the invitation."); });
 });
 async function startMic() {
-  if (!joined || microphone) return;
+  if (isDisplay || !joined || microphone) return;
   microphone = true; const current = ++micGeneration; $("microphone").disabled = true; message(""); $("mic-status").textContent = "Starting your microphone…";
   let myContext, stream;
   try {

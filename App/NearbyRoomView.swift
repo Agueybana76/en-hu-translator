@@ -1,3 +1,4 @@
+import Foundation
 import SwiftUI
 import TranslatorCore
 
@@ -17,6 +18,13 @@ struct NearbyRoomView: View {
 
     private var nearby: NearbyController { session.nearby }
     private var room: NearbyRoom { nearby.room }
+    private var screenInvitation: URL? {
+        guard let invitation = nearby.web.invitationURL,
+              invitation.path.hasPrefix("/r/") else { return nil }
+        var components = URLComponents(url: invitation, resolvingAgainstBaseURL: false)
+        components?.path = "/screen/" + invitation.lastPathComponent
+        return components?.url
+    }
 
     var body: some View {
         NavigationStack {
@@ -69,6 +77,11 @@ struct NearbyRoomView: View {
                         Text("Scan with your phone camera. Opens Family Translator if installed, or the website. Guests don't need an API key.")
                             .font(.callout).multilineTextAlignment(.center)
                         ShareLink(item: invitation) { Label("Share invitation", systemImage: "square.and.arrow.up") }
+                        if let screenInvitation {
+                            ShareLink(item: screenInvitation) { Label("Share big-screen link", systemImage: "display") }
+                            Text("Open this link on a laptop or TV browser to read large captions without installing a TV app. You can also cast the laptop's browser tab to a TV.")
+                                .font(.caption).foregroundStyle(.secondary)
+                        }
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 8)
