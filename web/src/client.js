@@ -64,7 +64,7 @@ function updatePeople(people) {
   const me = people.find(p => p.identity.id.toLowerCase() === identity?.id.toLowerCase());
   const active = people.find(p => p.microphone === "live" || p.microphone === "connecting");
   if (!microphone && active && active.identity.id.toLowerCase() !== identity?.id.toLowerCase()) {
-    $("mic-help").textContent = `${active.identity.name} has the microphone. Taking it will pause theirs.`;
+    $("mic-help").textContent = `${active.identity.name} is listening. Take microphone pauses theirs; Start microphone keeps both listening.`;
   } else if (!microphone) $("mic-help").textContent = "You can read without sharing audio.";
   if (worklet && me?.microphone === "off") stopMic(false);
 }
@@ -75,7 +75,7 @@ function receive(packet) {
     joined = true; $("join-panel").hidden = true; $("conversation").hidden = false; $("room-name").textContent = snapshot.room.name;
     $("mic-status").textContent = `${identity.name}'s microphone is off`;
     document.activeElement?.blur(); window.scrollTo(0, 0);
-    status("Connected"); message(""); updatePeople(snapshot.participants); $("microphone").disabled = isDisplay; setFollowing(true);
+    status("Connected"); message(""); updatePeople(snapshot.participants); $("microphone").disabled = isDisplay; $("take-microphone").disabled = isDisplay; setFollowing(true);
   } else if (packet.participants) updatePeople(packet.participants._0);
   else if (packet.translationProvider) {
     const provider = packet.translationProvider._0;
@@ -108,15 +108,15 @@ $("join-form").addEventListener("submit", event => {
   });
   current.addEventListener("close", () => {
     if (socket !== current) return;
-    clearTimeout(joinTimer); stopMic(false); joined = false; status("Disconnected"); $("join-button").disabled = false; $("microphone").disabled = true;
+    clearTimeout(joinTimer); stopMic(false); joined = false; status("Disconnected"); $("join-button").disabled = false; $("microphone").disabled = true; $("take-microphone").disabled = true;
     $("join-panel").hidden = false; $("conversation").hidden = true;
     if (!$("message").textContent) message("The room has ended or the connection was lost. Ask the host for a current invitation, then join again.");
   });
   current.addEventListener("error", () => { message("Could not connect. Keep the host app open and check the invitation."); });
 });
-async function startMic() {
+async function startMic(exclusive = false) {
   if (isDisplay || !joined || microphone) return;
-  microphone = true; const current = ++micGeneration; $("microphone").disabled = true; message(""); $("mic-status").textContent = "Starting your microphone…";
+  microphone = true; const current = ++micGeneration; $("microphone").disabled = true; $("take-microphone").disabled = true; message(""); $("mic-status").textContent = "Starting your microphone…";
   let myContext, stream;
   try {
     if (!navigator.mediaDevices?.getUserMedia || !window.AudioWorkletNode) throw new Error("This browser cannot share audio. You can still read the conversation.");
@@ -126,7 +126,7 @@ async function startMic() {
     if (!microphone || current !== micGeneration || !joined) { stream.getTracks().forEach(t => t.stop()); return; }
     media = stream; await myContext.audioWorklet.addModule("/audio-worklet.js");
     if (!microphone || current !== micGeneration || !joined) return;
-    send({ microphoneRequest: { _0: true } });
+    send(exclusive ? { microphoneTake: {} } : { microphoneRequest: { _0: true } });
     $("mic-status").textContent = "Waiting for the host…";
     ackTimer = setTimeout(() => { if (microphone && !worklet) { stopMic(); message("The host could not start this microphone. Please try again."); } }, 20000);
   } catch (error) {
@@ -165,19 +165,20 @@ function beginCapture(streamID) {
   worklet.port.onmessage = event => {
     if (microphone && captureGeneration === micGeneration) audioSender?.enqueue(new Uint8Array(event.data));
   };
-  $("microphone").disabled = false; $("microphone").classList.add("active"); $("microphone").textContent = "Mute microphone";
-  $("mic-status").textContent = `${identity.name}'s microphone is live`; $("mic-help").textContent = "Audio is sent to the host for translation. Other microphones are paused.";
+  $("microphone").disabled = false; $("take-microphone").disabled = false; $("microphone").classList.add("active"); $("microphone").textContent = "Mute microphone";
+  $("mic-status").textContent = `${identity.name}'s microphone is live`; $("mic-help").textContent = "Audio is sent to the host for translation. Take microphone to pause other devices.";
 }
 function stopMic(notify = true) {
   micGeneration++; microphone = false; audioSender?.stop(); audioSender = null; clearTimeout(ackTimer);
   worklet?.disconnect(); worklet = null; gain?.disconnect(); gain = null; media?.getTracks().forEach(t => t.stop()); media = null;
   context?.close().catch(() => {}); context = null;
   if (notify) send({ microphoneRequest: { _0: false } });
-  $("microphone").disabled = !joined; $("microphone").classList.remove("active"); $("microphone").textContent = "Take microphone";
+  $("microphone").disabled = !joined; $("take-microphone").disabled = !joined || isDisplay; $("microphone").classList.remove("active"); $("microphone").textContent = "Start microphone";
   $("mic-status").textContent = identity ? `${identity.name}'s microphone is off` : "Your microphone is off"; $("mic-help").textContent = "You can read without sharing audio.";
 }
 function leave(clear = true) { stopMic(); clearTimeout(joinTimer); socket?.close(); if (clear) message("You left the conversation."); }
 $("microphone").addEventListener("click", () => microphone ? stopMic() : startMic());
+$("take-microphone").addEventListener("click", () => microphone ? send({ microphoneTake: {} }) : startMic(true));
 $("leave").addEventListener("click", () => leave());
 $("follow").addEventListener("click", () => setFollowing(true));
 $("transcript").addEventListener("wheel", () => setFollowing(false), { passive: true });

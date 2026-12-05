@@ -37,7 +37,7 @@ struct NearbyRoomView: View {
                 }
                 Section {
                     Text("Everyone shares one live transcript. A phone or Mac provides translation using its OpenAI key. Keep that device open. QR invitations work over the internet; room codes work on the same Wi-Fi.")
-                    Text("Microphones start muted. Give each person a named device. Taking the microphone pauses the previous device; everyone can still read. Speak one at a time because a microphone cannot reliably identify voices across the room.")
+                    Text("Each phone has its own named microphone and can listen alongside others. Take microphone is an optional fallback that pauses the other devices. A microphone's name does not identify other voices picked up nearby.")
                 }
                 .font(.footnote)
             }
@@ -143,6 +143,12 @@ struct NearbyRoomView: View {
                 Label(nearby.state.isRunning ? "Mute my microphone" : session.startButtonTitle,
                       systemImage: nearby.state.isRunning ? "mic.slash" : "mic")
             }
+            Button("Take microphone (pause others)") {
+                if nearby.state.isRunning { room.takeMicrophone() }
+                else { nearby.startMicrophone(exclusive: true) }
+            }
+            .disabled(session.state != .idle || session.isDemo || nearby.state == .connecting ||
+                      (room.room?.translationProviderRequired == true && room.translationProvider == nil && !session.hasAPIKey))
         }
         Section("Microphones") {
             ForEach(room.participants) { participant in

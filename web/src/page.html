@@ -38,10 +38,10 @@
     <section id="conversation" hidden>
       <div class="transcript-toolbar"><span id="members">Connected</span><button id="follow" class="quiet" type="button">Following live ↓</button></div>
       <div id="transcript" role="log" aria-label="Translated conversation" aria-live="polite" aria-relevant="additions text"><p id="empty">Waiting for the conversation…</p></div>
-      <footer><div><strong id="mic-status">Your microphone is off</strong><span id="mic-help">You can read without sharing audio.</span></div><button id="microphone" type="button">Take microphone</button><button id="leave" class="quiet" type="button">Leave</button></footer>
+      <footer><div><strong id="mic-status">Your microphone is off</strong><span id="mic-help">You can read without sharing audio.</span></div><button id="microphone" type="button">Start microphone</button><button id="take-microphone" type="button" class="quiet" disabled>Take microphone</button><button id="leave" class="quiet" type="button">Leave</button></footer>
     </section>
     <p id="message" role="status" hidden></p>
-    <details><summary>About this conversation</summary><p>The host’s app translates the audio using OpenAI. Web audio and captions pass through Cloudflare; the host’s API key stays on their device. Audio and transcripts are not saved by this website. The invitation expires when the host ends it. One microphone is active at a time. The name beside each caption identifies the microphone, so use a separate named device for each speaker and take turns speaking.</p></details>
+    <details><summary>About this conversation</summary><p>The host’s app translates the audio using OpenAI. Web audio and captions pass through Cloudflare; the host’s API key stays on their device. Audio and transcripts are not saved by this website. The invitation expires when the host ends it. Each microphone has its own named audio stream. Take microphone pauses the other devices when they pick up the same speech. Names identify devices, not voices recognized across the room.</p></details>
   </main>
 </body>
 </html>

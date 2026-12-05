@@ -195,7 +195,7 @@ export class ConversationRoom extends DurableObject<Cloudflare.Env> {
     }
     if (data.type !== "packet" || !record(data.packet)) { ws.close(1008, "Invalid message"); return; }
     const packet = data.packet; const keys = Object.keys(packet);
-    if (keys.length !== 1 || !["hello", "audio", "microphoneRequest", "translationOffer", "translationMicrophoneState", "translationCaption", "translationAudioAcknowledged"].includes(keys[0])) { ws.close(1008, "Invalid message"); return; }
+    if (keys.length !== 1 || !["hello", "audio", "microphoneRequest", "microphoneTake", "translationOffer", "translationMicrophoneState", "translationCaption", "translationAudioAcknowledged"].includes(keys[0])) { ws.close(1008, "Invalid message"); return; }
     if (keys[0] === "hello") {
       const hello = packet.hello;
       if (!record(hello) || !record(hello.identity) || hello.version !== 1

@@ -99,10 +99,12 @@ it("routes two independent microphones and transcript packets only to their host
   const host = await connect(invitation.id, hostHeaders(invitation.hostToken));
   expect(await host.next()).toEqual({ type: "ready" });
   const peers: Mailbox[] = [];
+  const guestIDs: string[] = [];
   for (let i = 0; i < 2; i++) {
     const guest = await connect(invitation.id, guestHeaders(invitation.token)); peers.push(guest);
     const open = await host.next<{ type: string; peerID: string }>(); expect(open.type).toBe("peerOpened");
     const connected = await guest.next<{ peerID: string; room: unknown }>(); expect(connected.room).toEqual(invitation.room);
+    guestIDs.push(connected.peerID);
     const hello = { hello: { version: 1, roomID: invitation.room.id, identity: { id: connected.peerID, name: `Guest ${i}` } } };
     guest.send({ type: "packet", packet: hello });
     expect(await host.next()).toEqual({ type: "packet", peerID: connected.peerID, packet: hello });
@@ -113,6 +115,9 @@ it("routes two independent microphones and transcript packets only to their host
     guest.send({ type: "packet", packet: audio });
     expect(await host.next()).toEqual({ type: "packet", peerID: connected.peerID, packet: audio });
   }
+  const take = { microphoneTake: {} };
+  peers[1].send({ type: "packet", packet: take });
+  expect(await host.next()).toEqual({ type: "packet", peerID: guestIDs[1], packet: take });
   for (const peer of peers) peer.socket.close(); host.socket.close();
 });
 
