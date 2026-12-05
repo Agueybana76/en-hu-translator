@@ -1,0 +1,4 @@
+interface:
+  display_name: "Family Translator checks"
+  short_description: "Check room and audio changes cheaply"
+  default_prompt: "Use $family-translator-checks to verify this Family Translator change across native and web paths."
